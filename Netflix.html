@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        :root {
+            --redButtonColor: red;
+        }
+
+        body {
+            background-color: black;
+            overflow-x: hidden;
+        }
+
+        .upperPart {
+            height: 100vh;
+            width: 100vw;
+            /* background-image: url("Background.jpg"); */
+            background-image: url(https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f562aaf4-5dbb-4603-a32b-6ef6c2230136/dh0w8qv-9d8ee6b2-b41a-4681-ab9b-8a227560dc75.jpg/v1/fill/w_1280,h_720,q_75,strp/the_netflix_login_background__canada__2024___by_logofeveryt_dh0w8qv-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIwIiwicGF0aCI6Ii9mL2Y1NjJhYWY0LTVkYmItNDYwMy1hMzJiLTZlZjZjMjIzMDEzNi9kaDB3OHF2LTlkOGVlNmIyLWI0MWEtNDY4MS1hYjliLThhMjI3NTYwZGM3NS5qcGciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.FScrpAAFnKqBVKwe2syeiOww6mfH6avq-DRHZ_uFVNw);
+            background-position: center center;
+            background-repeat: no-repeat;
+        }
+
+        .opacityBox {
+            height: 100vh;
+            width: 100vw;
+            position: absolute;
+            top: 0;
+            opacity: 0.69;
+            background-color: black;
+        }
+
+        .navBar {
+            width: 80vw;
+            margin: auto;
+            display: flex;
+            justify-content: space-around;
+            gap: 800px;
+            position: absolute;
+            top: 0;
+            justify-content: center;
+        }
+
+        .logo {
+            transform: translateZ(10px);
+            margin-top: 15px;
+            margin-left: 222px;
+            height: 40px;
+
+        }
+
+        .navButtons {
+            display: flex;
+            margin-top: 10px;
+            margin-left: 25px;
+            gap: 20px;
+            padding: 5px 15px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            color: white;
+            cursor: pointer;
+        }
+
+        .navButtons button {
+            width: 75px;
+            padding: 5px 15px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .redButton:hover {
+            transition: ease 0.4s;
+            background-color: rgb(193, 17, 25);
+        }
+
+        .redButton {
+            background-color: var(--redButtonColor);
+        }
+
+        .frontText {
+            color: white;
+            transform: translateZ(1px);
+            display: flex;
+            flex-direction: column;
+            transform: translateY(150px);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            gap: 10px;
+        }
+
+        .frontText h3 {
+            font-weight: 100;
+        }
+
+        .frontText :nth-child(3) {
+            margin-top: 20px;
+        }
+
+        .frontText .email {
+            display: flex;
+            gap: 10px;
+        }
+
+        .frontText .email input {
+            margin-top: 10px;
+            opacity: 0.80;
+            width: 350px;
+            height: 60px;
+            font-weight: 400;
+            font-size: 15px;
+            background-color: rgb(33, 32, 32);
+            color: white;
+            border: 1px solid white;
+            padding: 1px 10px;
+            border-radius: 3px;
+            gap: 250px;
+        }
+
+        .frontText .email button {
+            display: flex;
+            height: 60px;
+            background-color: var(--redButtonColor);
+            font-size: 20px;
+            border-radius: 3px;
+            padding: 10px 30px 10px 15px;
+            border: none;
+            margin-top: 12px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .seperation {
+            height: 3px;
+            width: 100vw;
+            background-color: rgb(62, 61, 61);
+        }
+
+
+        .frontText .email button:hover {
+            transition: ease 0.4s;
+            background-color: rgb(193, 17, 25);
+        }
+
+        .trending {
+            padding: 59px 12px 0px 81px;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-bottom: 70px;
+        }
+
+        .trending img {
+            cursor: pointer;
+            margin-top: 20px;
+            margin-left: 30px;
+            object-fit: cover;
+            object-position: top left;
+            height: 220px;
+            width: 150px;
+            border-radius: 10px;
+
+        }
+
+        .trending img:hover {
+            transition: 0.4s ease;
+            height: 225px;
+        }
+
+
+        @media (max-width: 2200) {
+            .frontText .email {
+                flex-direction: column;
+            }
+
+        }
+
+        .faqs {
+            display: flex;
+            flex-direction: column;
+            margin-top: 40px;
+            color: white;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .faqs h1 {
+            margin-bottom: 12px;
+        }
+
+        .faqs .faqBox {
+            cursor: pointer;
+            display: flex;
+            margin: 5px 0;
+            height: 65px;
+            width: 70vw;
+            background-color: rgb(48, 47, 47);
+            align-items: center;
+            padding-left: 15px;
+            font-size: 20px;
+            justify-content: space-between;
+            padding-right: 15px;
+        }
+
+        .faqs .faqBox:hover {
+            transition: 0.4s ease;
+            background-color: rgb(78, 76, 76);
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="upperPart">
+        <div class="opacityBox"></div>
+
+        <div class="navBar">
+
+            <img src="logo.svg" alt="" class="logo">
+            <div class="navButtons">
+
+                <path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" stroke="currentColor"
+                    stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                </svg></button>
+                <button class="signIn redButton">Sign In</button>
+            </div>
+        </div>
+
+        <div class="frontText">
+            <h1>Unlimited movies, TV shows, and more.</h1>
+            <h3>Starts at Rs 250. Cancel anytime.</h3>
+            <h3>Ready to watch? Enter your email to create or restart your membership.
+            </h3>
+            <div class="email">
+                <input type="email" placeholder="Email adress">
+                <button class="redButton2">Get Started
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" color="white"
+                        fill="none">
+                        <path d="M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18" stroke="currentColor"
+                            stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="seperation"></div>
+
+    <div class="trending">
+        <h1>Trending now</h1>
+
+        <a target="_blank"
+            href="https://www.google.com/search?gs_ssp=eJzj4tLP1TcwTjE2qbAwYPTiSSpKTczOzEtXSEpMAQBhJQfP&q=breaking+bad&oq=br&gs_lcrp=EgZjaHJvbWUqDAgBEC4YJxiABBiKBTIGCAAQRRg5MgwIARAuGCcYgAQYigUyBggCEEUYOzIMCAMQLhhDGIAEGIoFMg8IBBAuGEMYsQMYgAQYigUyBggFEEUYPDIGCAYQRRg8MgYIBxBFGDzSAQgxMDE1ajBqOagCALACAQ&sourceid=chrome&ie=UTF-8">
+            <img src="https://m.media-amazon.com/images/M/MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@._V1_QL75_UX190_CR0,2,190,281_.jpg"
+                alt="Breaking bad image"></a>
+
+
+        <a target="_blank"
+            href="https://www.google.com/search?gs_ssp=eJzj4tVP1zc0TKnMLbcsr8gxYPTizs3PS61UyEjNLC4BAINKCX8&q=money+heist&oq=mon&gs_lcrp=EgZjaHJvbWUqDwgBEC4YQxixAxiABBiKBTIGCAAQRRg5Mg8IARAuGEMYsQMYgAQYigUyDwgCEC4YQxixAxiABBiKBTIMCAMQLhhDGIAEGIoFMgwIBBAAGEMYgAQYigUyDAgFEAAYQxiABBiKBTIPCAYQLhhDGNQCGIAEGIoFMgYIBxBFGDzSAQk1NTE1NWowajmoAgCwAgA&sourceid=chrome&ie=UTF-8">
+            <img src="https://resizing.flixster.com/ITt1FPrFePNR6FSqZrZK7BocG2U=/ems.cHJkLWVtcy1hc3NldHMvdHZzZWFzb24vUlRUVjEwMTMyOTMud2VicA==" alt="Money heist image">
+        </a>
+
+
+        <a target="_blank"
+            href="https://www.google.com/search?q=stranger+things&sca_esv=2db8da7bfdc23969&sxsrf=AE3TifMV6RLYKwRG6TqdKB_XVOtUllBobA%3A1756196040309&ei=yGytaKjHEoPW7M8PkfydyAI&gs_ssp=eJzj4tbP1TcwNDbMyTOvNGD04i8uKUrMS08tUijJyMxLLwYAiQMJzQ&oq=str&gs_lp=Egxnd3Mtd2l6LXNlcnAiA3N0cioCCAAyDRAuGIAEGLEDGEMYigUyChAAGIAEGEMYigUyDRAAGIAEGLEDGEMYigUyChAAGIAEGEMYigUyChAAGIAEGEMYigUyChAAGIAEGEMYigUyDRAAGIAEGLEDGEMYigUyChAAGIAEGEMYigUyChAAGIAEGEMYigUyChAAGIAEGEMYigUyHBAuGIAEGLEDGEMYigUYlwUY3AQY3gQY4ATYAQFI0xBQxwJYrQpwBHgBkAEAmAGRAqAB5QWqAQMyLTO4AQPIAQD4AQGYAgagArUEqAIUwgIKEAAYsAMY1gQYR8ICDRAAGIAEGLADGEMYigXCAgoQIxiABBgnGIoFwgIMEAAYgAQYQxiKBRgKwgIHEC4YJxjqAsICBxAjGCcY6gLCAg0QIxjwBRgnGMkCGOoCwgITEAAYgAQYQxi0AhiKBRjqAtgBAcICEBAuGIAEGNEDGEMYxwEYigWYAxDiAwUSATEgKfEFuWskJIa6VIiIBgGQBgq6BgYIARABGAGSBwU0LjAuMqAHphmyBwMyLTK4B4QEwgcFMi0yLjTIBz0&sclient=gws-wiz-serp">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ7fIeSCHBcc4v4MG2GXbNJkBG6GiPcacfHJbx-BzcP3xfbmjx5V_h82RL0aDLNUxakds&usqp=CAU" alt="Stranger things image">
+        </a>
+
+        <a target="_blank"
+            href="https://www.google.com/search?q=all+quiet+on+the+western+front&oq=&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7Mg0IARAuGNQCGLEDGIAEMg0IAhAuGNQCGLEDGIAEMgYIAxBFGDkyBwgEEC4YgAQyBwgFEAAYgAQyBwgGEAAYgAQyBwgHEAAYgAQyBwgIEAAYgAQyBwgJEAAYgATSAQgyMDkxajBqN6gCALACAA&sourceid=chrome&ie=UTF-8"><img
+                src="https://resizing.flixster.com/Tv-nj_XzcvU5GZthFm-0xrSvvjo=/ems.cHJkLWVtcy1hc3NldHMvbW92aWVzLzljM2U3Mjk3LWExNzgtNGE2NS05OTMxLWVlZmU1NzNlZWM5MS5qcGc=" alt="All quite on the western front image"></a>
+
+        <a target="_blank"
+            href="https://www.google.com/search?gs_ssp=eJzj4tVP1zc0LEoxzcg1McgzYPTizi8oSM3LSM3MTS0CAHj8CRM&q=oppenheimer&oq=opp&gs_lcrp=EgZjaHJvbWUqDwgBEC4YQxjUAhiABBiKBTIGCAAQRRg5Mg8IARAuGEMY1AIYgAQYigUyDwgCEC4YQxjUAhiABBiKBTIMCAMQABhDGIAEGIoFMgwIBBAAGEMYgAQYigUyDAgFEAAYQxiABBiKBTIMCAYQABhDGIAEGIoFMgYIBxBFGDzSAQgxMjUwajBqN6gCALACAA&sourceid=chrome&ie=UTF-8"><img
+                src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Oppenheimer_%28film%29.jpg/250px-Oppenheimer_%28film%29.jpg" alt="Oppenheimer image"></a>
+
+
+        <a target="_blank"
+            href="https://www.google.com/search?q=world+war+z&sca_esv=68354a3c7c70afc3&sxsrf=AE3TifMf9KkP8FxJugYsqvpG4mrWbLsU6Q%3A1756234007709&ei=FwGuaLiGK5_MkdUP-rqo-Qk&gs_ssp=eJzj4tLP1TdIryzLMjMwYPTiLs8vyklRKE8sUqgCAGNkB-g&oq=wwz&gs_lp=Egxnd3Mtd2l6LXNlcnAiA3d3eioCCBEyBxAuGLADGCcyChAAGLADGNYEGEcyChAAGLADGNYEGEcyChAAGLADGNYEGEcyChAAGLADGNYEGEcyChAAGLADGNYEGEcyChAAGLADGNYEGEcyChAAGLADGNYEGEcyChAAGLADGNYEGEcyDRAAGIAEGLADGEMYigUyDRAAGIAEGLADGEMYigUyDRAAGIAEGLADGEMYigUyDhAAGLADGOQCGNYE2AEBMg4QABiwAxjkAhjWBNgBATIOEAAYsAMY5AIY1gTYAQEyFhAuGIAEGLADGEMY1AIYyAMYigXYAQEyExAuGIAEGLADGEMYyAMYigXYAQEyFhAuGIAEGLADGEMY1AIYyAMYigXYAQEyExAuGIAEGLADGEMYyAMYigXYAQFI3RdQAFgAcAF4AZABAJgBAKABAKoBALgBAcgBAJgCAaACDpgDAIgGAZAGE7oGBggBEAEYCZIHATGgBwCyBwC4BwDCBwMzLTHIBw0&sclient=gws-wiz-serp"><img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3YSO3rphXPNQ941RuxOgf9KJ3j8fak9VUqA&s" alt="World war Z image"></a>
+
+
+    </div>
+
+    <div class="seperation"></div>
+
+    <div class="faqs">
+        <h1>Frequently asked questions</h1>
+        <div class="faqBox">What is Netflix?
+            <div class="plusSign">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" color="white"
+                    fill="white">
+                    <path d="M12 4V20M20 12H4" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="faqBox">How much does Netflix cost?
+            <div class="plusSign">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" color="white"
+                    fill="white">
+                    <path d="M12 4V20M20 12H4" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="faqBox">Where can I watch?
+            <div class="plusSign">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" color="white"
+                    fill="white">
+                    <path d="M12 4V20M20 12H4" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="faqBox">How do I cancel?
+            <div class="plusSign">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" color="white"
+                    fill="white">
+                    <path d="M12 4V20M20 12H4" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="faqBox">What can I watch on Netflix?
+            <div class="plusSign">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" color="white"
+                    fill="white">
+                    <path d="M12 4V20M20 12H4" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="faqBox">Is Netflix good for kids?
+            <div class="plusSign">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30" color="white"
+                    fill="white">
+                    <path d="M12 4V20M20 12H4" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

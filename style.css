@@ -1,0 +1,217 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --redButtonColor: red;
+}
+
+body {
+  background-color: black;
+  overflow-x: hidden;
+}
+
+.upperPart {
+  height: 100vh;
+  width: 100vw;
+  /* background-image: url("Background.jpg"); */
+  background-image: url(https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f562aaf4-5dbb-4603-a32b-6ef6c2230136/dh0w8qv-9d8ee6b2-b41a-4681-ab9b-8a227560dc75.jpg/v1/fill/w_1280,h_720,q_75,strp/the_netflix_login_background__canada__2024___by_logofeveryt_dh0w8qv-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIwIiwicGF0aCI6Ii9mL2Y1NjJhYWY0LTVkYmItNDYwMy1hMzJiLTZlZjZjMjIzMDEzNi9kaDB3OHF2LTlkOGVlNmIyLWI0MWEtNDY4MS1hYjliLThhMjI3NTYwZGM3NS5qcGciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.FScrpAAFnKqBVKwe2syeiOww6mfH6avq-DRHZ_uFVNw);
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.opacityBox {
+  height: 100vh;
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  opacity: 0.69;
+  background-color: black;
+}
+
+.navBar {
+  width: 80vw;
+  margin: auto;
+  display: flex;
+  justify-content: space-around;
+  gap: 800px;
+  position: absolute;
+  top: 0;
+  justify-content: center;
+}
+
+.logo {
+  transform: translateZ(10px);
+  margin-top: 15px;
+  margin-left: 222px;
+  height: 40px;
+
+}
+
+.navButtons {
+  display: flex;
+  margin-top: 10px;
+  margin-left: 25px;
+  gap: 20px;
+  padding: 5px 15px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  color: white;
+  cursor: pointer;
+}
+
+.navButtons button {
+  width: 75px;
+  padding: 5px 15px;
+  border-radius: 5px;
+  border: none;
+}
+
+.redButton:hover {
+  transition: ease 0.4s;
+  background-color: rgb(193, 17, 25);
+}
+
+.redButton {
+  background-color: var(--redButtonColor);
+}
+
+.frontText {
+  color: white;
+  transform: translateZ(1px);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(150px);
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  gap: 10px;
+}
+
+.frontText h3 {
+  font-weight: 100;
+}
+
+.frontText :nth-child(3) {
+  margin-top: 20px;
+}
+
+.frontText .email {
+  display: flex;
+  gap: 10px;
+}
+
+.frontText .email input {
+  margin-top: 10px;
+  opacity: 0.80;
+  width: 350px;
+  height: 60px;
+  font-weight: 400;
+  font-size: 15px;
+  background-color: rgb(33, 32, 32);
+  color: white;
+  border: 1px solid white;
+  padding: 1px 10px;
+  border-radius: 3px;
+  gap: 250px;
+}
+
+.frontText .email button {
+  display: flex;
+  height: 60px;
+  background-color: var(--redButtonColor);
+  font-size: 20px;
+  border-radius: 3px;
+  padding: 10px 30px 10px 15px;
+  border: none;
+  margin-top: 12px;
+  justify-content: center;
+  align-items: center;
+}
+
+.seperation {
+  height: 3px;
+  width: 100vw;
+  background-color: rgb(62, 61, 61);
+}
+
+
+.frontText .email button:hover {
+  transition: ease 0.4s;
+  background-color: rgb(193, 17, 25);
+}
+
+.trending {
+  padding: 59px 12px 0px 81px;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  margin-bottom: 70px;
+}
+
+.trending img {
+  cursor: pointer;
+  margin-top: 20px;
+  margin-left: 30px;
+  object-fit: cover;
+  object-position: top left;
+  height: 220px;
+  width: 150px;
+  border-radius: 10px;
+   
+}
+
+.trending img:hover 
+{
+  transition: 0.4s ease;
+  height: 225px;
+}
+
+
+@media (max-width: 550px)
+{
+  .frontText .email{
+    flex-direction: column;
+  }
+  .upperPart{
+    width: 100vw;
+  }
+  body{
+    background-color: blueviolet;
+  }
+}
+
+.faqs{
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+  color: white;
+  justify-content: center;
+  align-items: center;
+}
+
+.faqs h1{
+  margin-bottom: 12px;
+}
+
+.faqs .faqBox{
+  cursor: pointer;
+  display: flex;
+  margin: 5px 0;
+  height: 65px;
+  width: 70vw;
+  background-color: rgb(48, 47, 47);
+  align-items: center;
+  padding-left: 15px;
+  font-size: 20px;
+  justify-content: space-between;
+  padding-right: 15px;
+}
+
+.faqs .faqBox:hover{
+  transition: 0.4s ease;
+  background-color: rgb(78, 76, 76);
+}
